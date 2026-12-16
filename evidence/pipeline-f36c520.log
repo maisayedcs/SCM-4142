@@ -1,0 +1,358 @@
+Pipeline for commit f36c520, 2026-12-16T19:38:46
+$ git archive --format=tar -o C:\Users\TOP10~1\AppData\Local\Temp\tmpt5akvrqm\src.tar HEAD
+
+
+=== Tests ===
+$ C:\Users\Top 10\Downloads\SCM-4142 (1) claude\SCM-4142\.venv\Scripts\python.exe -m grpc_tools.protoc -Iproto --python_out=generated --pyi_out=generated --grpc_python_out=generated proto/capacity.proto
+
+$ C:\Users\Top 10\Downloads\SCM-4142 (1) claude\SCM-4142\.venv\Scripts\python.exe -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Top 10\Downloads\SCM-4142 (1) claude\SCM-4142\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\TOP10~1\AppData\Local\Temp\tmpt5akvrqm\src
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.15.1
+collecting ... collected 29 items
+
+tests/test_system.py::test_seed_data PASSED                              [  3%]
+tests/test_system.py::test_crud PASSED                                   [  6%]
+tests/test_system.py::test_move_booking_between_resources PASSED         [ 10%]
+tests/test_system.py::test_seat_limit_on_create[0-422] PASSED            [ 13%]
+tests/test_system.py::test_seat_limit_on_create[1-201] PASSED            [ 17%]
+tests/test_system.py::test_seat_limit_on_create[3-201] PASSED            [ 20%]
+tests/test_system.py::test_seat_limit_on_create[4-422] PASSED            [ 24%]
+tests/test_system.py::test_seat_limit_on_create[-1-422] PASSED           [ 27%]
+tests/test_system.py::test_seat_limit_on_create[2-422] PASSED            [ 31%]
+tests/test_system.py::test_seat_limit_on_create[2.5-422] PASSED          [ 34%]
+tests/test_system.py::test_seat_limit_on_create[True-422] PASSED         [ 37%]
+tests/test_system.py::test_seat_limit_on_update_keeps_state PASSED       [ 41%]
+tests/test_system.py::test_bad_requests PASSED                           [ 44%]
+tests/test_system.py::test_insufficient_capacity_leaves_state_unchanged PASSED [ 48%]
+tests/test_system.py::test_duplicate_release_is_rejected PASSED          [ 51%]
+tests/test_system.py::test_grpc_rejects_invalid_requests[0-4142-R1-StatusCode.INVALID_ARGUMENT] PASSED [ 55%]
+tests/test_system.py::test_grpc_rejects_invalid_requests[-5-4142-R1-StatusCode.INVALID_ARGUMENT] PASSED [ 58%]
+tests/test_system.py::test_grpc_rejects_invalid_requests[1-nope-StatusCode.NOT_FOUND] PASSED [ 62%]
+tests/test_system.py::test_grpc_rejects_invalid_requests[5000-4142-R1-StatusCode.RESOURCE_EXHAUSTED] PASSED [ 65%]
+tests/test_system.py::test_grpc_failure_returns_503_and_keeps_state PASSED [ 68%]
+tests/test_system.py::test_soap_reflects_rest_and_faults PASSED          [ 72%]
+tests/test_system.py::test_websocket_events_on_one_connection PASSED     [ 75%]
+tests/test_system.py::test_rejected_tokens[missing] PASSED               [ 79%]
+tests/test_system.py::test_rejected_tokens[garbage] PASSED               [ 82%]
+tests/test_system.py::test_rejected_tokens[signature] PASSED             [ 86%]
+tests/test_system.py::test_rejected_tokens[expired] PASSED               [ 89%]
+tests/test_system.py::test_rejected_tokens[issuer] PASSED                [ 93%]
+tests/test_system.py::test_rejected_tokens[audience] PASSED              [ 96%]
+tests/test_system.py::test_put_and_delete_require_admin PASSED           [100%]
+
+============================= 29 passed in 7.50s ==============================
+
+=== Build images ===
+$ docker build -f Dockerfile.booking -t scm-4142-booking:1.0.0-f36c520 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.booking
+#1 transferring dockerfile: 548B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 3.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 91B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [ 1/10] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 32.91kB 0.0s done
+#4 DONE 0.0s
+
+#6 [ 3/10] COPY requirements.txt .
+#6 CACHED
+
+#7 [ 4/10] RUN pip install --no-cache-dir -r requirements.txt
+#7 CACHED
+
+#8 [ 7/10] COPY common common
+#8 CACHED
+
+#9 [ 8/10] COPY booking_service booking_service
+#9 CACHED
+
+#10 [ 5/10] COPY assignment-config.json ./
+#10 CACHED
+
+#11 [ 6/10] COPY proto proto
+#11 CACHED
+
+#12 [ 9/10] COPY contracts contracts
+#12 CACHED
+
+#13 [ 2/10] WORKDIR /app
+#13 CACHED
+
+#14 [10/10] RUN mkdir generated && python -m grpc_tools.protoc -Iproto --python_out=generated     --pyi_out=generated --grpc_python_out=generated proto/capacity.proto
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:6391c9a97867165eabe31b29789013b6fc75cecec2867085168c7e572d810a6e done
+#15 exporting config sha256:3ea1db5ba8a1eb98993ab2756304088aff4d3d3bb4e8d4d4f108106958c56efa done
+#15 exporting attestation manifest sha256:344472a5bc6422a865b63c5980b583ae3441777c572189e6c2f6000f93ef6b06
+#15 exporting attestation manifest sha256:344472a5bc6422a865b63c5980b583ae3441777c572189e6c2f6000f93ef6b06 0.0s done
+#15 exporting manifest list sha256:0842c010508959351b7fccc7edca2ebb7acade3b89b4eddcd5a7c3aeb003d301 0.0s done
+#15 naming to docker.io/library/scm-4142-booking:1.0.0-f36c520 done
+#15 unpacking to docker.io/library/scm-4142-booking:1.0.0-f36c520 0.0s done
+#15 DONE 0.2s
+$ docker build -f Dockerfile.capacity -t scm-4142-capacity:1.0.0-f36c520 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.capacity
+#1 transferring dockerfile: 493B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 91B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/9] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 5.72kB done
+#4 DONE 0.0s
+
+#6 [4/9] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+
+#7 [5/9] COPY assignment-config.json ./
+#7 CACHED
+
+#8 [6/9] COPY proto proto
+#8 CACHED
+
+#9 [2/9] WORKDIR /app
+#9 CACHED
+
+#10 [3/9] COPY requirements.txt .
+#10 CACHED
+
+#11 [7/9] COPY common common
+#11 CACHED
+
+#12 [8/9] COPY capacity_service capacity_service
+#12 CACHED
+
+#13 [9/9] RUN mkdir generated && python -m grpc_tools.protoc -Iproto --python_out=generated     --pyi_out=generated --grpc_python_out=generated proto/capacity.proto
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:ac106e2555ad60091d51415d88244651bac02949384babeae09557694d134724 done
+#14 exporting config sha256:c4d31e41e7060c883862dc9ad02d2079b1427f76b12a0f6836682b1fcbf51d86 done
+#14 exporting attestation manifest sha256:95ead97005ec8c94ccaa789ca58ad796a99075c4101150a95163e219a34b420e
+#14 exporting attestation manifest sha256:95ead97005ec8c94ccaa789ca58ad796a99075c4101150a95163e219a34b420e 0.0s done
+#14 exporting manifest list sha256:0fc896f69826a2d3f8908d36afdf286e2667e331d4d202b1b6f2b97cce47f644 0.0s done
+#14 naming to docker.io/library/scm-4142-capacity:1.0.0-f36c520 done
+#14 unpacking to docker.io/library/scm-4142-capacity:1.0.0-f36c520 0.0s done
+#14 DONE 0.2s
+$ docker images --filter reference=scm-4142-*
+IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA
+scm-4142-booking:1.0.0-f36c520    0842c0105089        260MB         64.2MB        
+scm-4142-capacity:1.0.0-f36c520   0fc896f69826        260MB         64.1MB
+
+=== Run both containers with Docker ===
+$ docker network create scm-4142-net
+168ce1df443a1482e54a87f11acbaed12b11f970e7ed946b2b4144aeb1c373d0
+$ docker rm -f capacity booking
+
+$ docker run -d --name capacity --network scm-4142-net scm-4142-capacity:1.0.0-f36c520
+724eeffc03e55c475c4c799f25242eedcdc8bb418b2ede005875cdb270783c96
+$ docker run -d --name booking --network scm-4142-net -p 127.0.0.1:8000:8000 -e JWT_SECRET -e CAPACITY_GRPC_TARGET=capacity:50051 scm-4142-booking:1.0.0-f36c520
+410a47c641d7c084f626a7e729d6598968c7be715a837f986cfe65e05f10bfe6
+$ docker ps
+CONTAINER ID   IMAGE                             COMMAND                  CREATED         STATUS        PORTS                      NAMES
+410a47c641d7   scm-4142-booking:1.0.0-f36c520    "uvicorn booking_ser…"   2 seconds ago   Up 1 second   127.0.0.1:8000->8000/tcp   booking
+724eeffc03e5   scm-4142-capacity:1.0.0-f36c520   "python -m capacity_…"   2 seconds ago   Up 1 second   50051/tcp                  capacity
+$ C:\Users\Top 10\Downloads\SCM-4142 (1) claude\SCM-4142\.venv\Scripts\python.exe scripts/demo.py
+[API reset] POST /admin/reset -> 200 {"resources":{"4142-R1":4162,"4142-R2":4167,"4142-R3":4172},"project":"Events: Booking / Ticket capacity"}
+
+== Security ==
+[missing token] POST /bookings -> 401 {"detail":"Missing bearer token"}
+[invalid token] POST /bookings -> 401 {"detail":"Invalid header padding"}
+[expired token] POST /bookings -> 401 {"detail":"Signature has expired"}
+[WebSocket without token] handshake -> 401
+
+== WebSocket (one open connection) ==
+{"type":"ack","action":"subscribe","resourceId":"4142-R1"}
+
+== REST CRUD ==
+[create (valid user token)] POST /bookings -> 201 {"id":"db374d12296942e6bafcf127ae0db033","resourceId":"4142-R1","seats":2,"customerName":"Demo User","status":"active","remainingCapacity":4160}
+{"type":"event","eventType":"booking.created","transactionId":"db374d12296942e6bafcf127ae0db033","resourceId":"4142-R1","remainingCapacity":4160}
+[get] GET /bookings/db374d12296942e6bafcf127ae0db033 -> 200 {"id":"db374d12296942e6bafcf127ae0db033","resourceId":"4142-R1","seats":2,"customerName":"Demo User","status":"active","remainingCapacity":4160}
+[non-admin PUT] PUT /bookings/db374d12296942e6bafcf127ae0db033 -> 403 {"detail":"Administrator role required"}
+[non-admin DELETE] DELETE /bookings/db374d12296942e6bafcf127ae0db033 -> 403 {"detail":"Administrator role required"}
+[seat limit] PUT /bookings/db374d12296942e6bafcf127ae0db033 -> 422 {"detail":[{"type":"less_than_equal","loc":["body","seats"],"msg":"Input should be less than or equal to 3","input":4,"ctx":{"le":3}}]}
+[admin update] PUT /bookings/db374d12296942e6bafcf127ae0db033 -> 200 {"id":"db374d12296942e6bafcf127ae0db033","resourceId":"4142-R1","seats":3,"customerName":"Demo User","status":"active","remainingCapacity":4159}
+{"type":"event","eventType":"booking.updated","transactionId":"db374d12296942e6bafcf127ae0db033","resourceId":"4142-R1","remainingCapacity":4159}
+
+== SOAP (reflects the REST booking) ==
+{
+    'resourceId': '4142-R1',
+    'totalCapacity': 4162,
+    'remainingCapacity': 4159
+}
+SOAP Fault: soap:Client: Unknown resource 'invalid'
+
+== Cancellation ==
+[admin delete] DELETE /bookings/db374d12296942e6bafcf127ae0db033 -> 200 {"id":"db374d12296942e6bafcf127ae0db033","resourceId":"4142-R1","seats":3,"customerName":"Demo User","status":"cancelled","remainingCapacity":4162}
+{"type":"event","eventType":"booking.cancelled","transactionId":"db374d12296942e6bafcf127ae0db033","resourceId":"4142-R1","remainingCapacity":4162}
+[duplicate release] DELETE /bookings/db374d12296942e6bafcf127ae0db033 -> 409 {"detail":"Booking is already cancelled"}
+[API reset] POST /admin/reset -> 200 {"resources":{"4142-R1":4162,"4142-R2":4167,"4142-R3":4172},"project":"Events: Booking / Ticket capacity"}
+
+DEMO PASSED
+$ docker logs capacity
+2026-12-16 17:39:02,131 capacity gRPC capacity service listening on 0.0.0.0:50051
+2026-12-16 17:39:04,275 capacity reserve db374d12296942e6bafcf127ae0db033 4142-R1 x2
+2026-12-16 17:39:04,558 capacity release db374d12296942e6bafcf127ae0db033
+$ docker rm -f booking capacity
+booking
+capacity
+$ docker network rm scm-4142-net
+scm-4142-net
+
+=== Deploy to kind ===
+$ kind get clusters
+No kind clusters found.
+$ kind create cluster --name scm-4142
+Creating cluster "scm-4142" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-scm-4142"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-scm-4142
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+$ kind load docker-image scm-4142-booking:1.0.0-f36c520 --name scm-4142
+Image: "scm-4142-booking:1.0.0-f36c520" with ID "sha256:0842c010508959351b7fccc7edca2ebb7acade3b89b4eddcd5a7c3aeb003d301" not yet present on node "scm-4142-control-plane", loading...
+$ kind load docker-image scm-4142-capacity:1.0.0-f36c520 --name scm-4142
+Image: "scm-4142-capacity:1.0.0-f36c520" with ID "sha256:0fc896f69826a2d3f8908d36afdf286e2667e331d4d202b1b6f2b97cce47f644" not yet present on node "scm-4142-control-plane", loading...
+$ kubectl --context kind-scm-4142 apply -f C:\Users\TOP10~1\AppData\Local\Temp\tmpt5akvrqm\src\k8s\namespace.yaml
+namespace/scm-4142 created
+$ kubectl --context kind-scm-4142 -n scm-4142 apply -f -
+secret/jwt created
+$ kubectl --context kind-scm-4142 -n scm-4142 apply -f -
+deployment.apps/capacity created
+service/capacity created
+$ kubectl --context kind-scm-4142 -n scm-4142 apply -f -
+deployment.apps/booking created
+service/booking created
+$ kubectl --context kind-scm-4142 -n scm-4142 rollout restart deployment/capacity
+deployment.apps/capacity restarted
+$ kubectl --context kind-scm-4142 -n scm-4142 rollout status deployment/capacity --timeout=180s
+Waiting for deployment "capacity" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "capacity" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "capacity" rollout to finish: 1 old replicas are pending termination...
+deployment "capacity" successfully rolled out
+$ kubectl --context kind-scm-4142 -n scm-4142 rollout restart deployment/booking
+deployment.apps/booking restarted
+$ kubectl --context kind-scm-4142 -n scm-4142 rollout status deployment/booking --timeout=180s
+Waiting for deployment "booking" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "booking" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "booking" rollout to finish: 1 old replicas are pending termination...
+deployment "booking" successfully rolled out
+$ kubectl --context kind-scm-4142 -n scm-4142 get deployments,pods,services -o wide
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                            SELECTOR
+deployment.apps/booking    1/1     1            1           14s   booking      scm-4142-booking:1.0.0-f36c520    app=booking
+deployment.apps/capacity   1/1     1            1           14s   capacity     scm-4142-capacity:1.0.0-f36c520   app=capacity
+
+NAME                            READY   STATUS        RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+pod/booking-6d5cf454cd-klrlw    1/1     Running       0          12s   10.244.0.8   scm-4142-control-plane   <none>           <none>
+pod/booking-f768b6dc6-z6d5p     1/1     Terminating   0          14s   10.244.0.6   scm-4142-control-plane   <none>           <none>
+pod/capacity-54988b966c-cp47m   1/1     Terminating   0          14s   10.244.0.5   scm-4142-control-plane   <none>           <none>
+pod/capacity-7f654b7757-7kgwd   1/1     Running       0          14s   10.244.0.7   scm-4142-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)     AGE   SELECTOR
+service/booking    ClusterIP   10.96.84.69     <none>        8000/TCP    14s   app=booking
+service/capacity   ClusterIP   10.96.252.236   <none>        50051/TCP   14s   app=capacity
+
+=== Test the cluster through port-forwarding ===
+$ C:\Users\Top 10\Downloads\SCM-4142 (1) claude\SCM-4142\.venv\Scripts\python.exe scripts/demo.py
+[API reset] POST /admin/reset -> 200 {"resources":{"4142-R1":4162,"4142-R2":4167,"4142-R3":4172},"project":"Events: Booking / Ticket capacity"}
+
+== Security ==
+[missing token] POST /bookings -> 401 {"detail":"Missing bearer token"}
+[invalid token] POST /bookings -> 401 {"detail":"Invalid header padding"}
+[expired token] POST /bookings -> 401 {"detail":"Signature has expired"}
+[WebSocket without token] handshake -> 401
+
+== WebSocket (one open connection) ==
+{"type":"ack","action":"subscribe","resourceId":"4142-R1"}
+
+== REST CRUD ==
+[create (valid user token)] POST /bookings -> 201 {"id":"90e6feb91d4f480f84e7ad97d0964535","resourceId":"4142-R1","seats":2,"customerName":"Demo User","status":"active","remainingCapacity":4160}
+{"type":"event","eventType":"booking.created","transactionId":"90e6feb91d4f480f84e7ad97d0964535","resourceId":"4142-R1","remainingCapacity":4160}
+[get] GET /bookings/90e6feb91d4f480f84e7ad97d0964535 -> 200 {"id":"90e6feb91d4f480f84e7ad97d0964535","resourceId":"4142-R1","seats":2,"customerName":"Demo User","status":"active","remainingCapacity":4160}
+[non-admin PUT] PUT /bookings/90e6feb91d4f480f84e7ad97d0964535 -> 403 {"detail":"Administrator role required"}
+[non-admin DELETE] DELETE /bookings/90e6feb91d4f480f84e7ad97d0964535 -> 403 {"detail":"Administrator role required"}
+[seat limit] PUT /bookings/90e6feb91d4f480f84e7ad97d0964535 -> 422 {"detail":[{"type":"less_than_equal","loc":["body","seats"],"msg":"Input should be less than or equal to 3","input":4,"ctx":{"le":3}}]}
+[admin update] PUT /bookings/90e6feb91d4f480f84e7ad97d0964535 -> 200 {"id":"90e6feb91d4f480f84e7ad97d0964535","resourceId":"4142-R1","seats":3,"customerName":"Demo User","status":"active","remainingCapacity":4159}
+{"type":"event","eventType":"booking.updated","transactionId":"90e6feb91d4f480f84e7ad97d0964535","resourceId":"4142-R1","remainingCapacity":4159}
+
+== SOAP (reflects the REST booking) ==
+{
+    'resourceId': '4142-R1',
+    'totalCapacity': 4162,
+    'remainingCapacity': 4159
+}
+SOAP Fault: soap:Client: Unknown resource 'invalid'
+
+== Cancellation ==
+[admin delete] DELETE /bookings/90e6feb91d4f480f84e7ad97d0964535 -> 200 {"id":"90e6feb91d4f480f84e7ad97d0964535","resourceId":"4142-R1","seats":3,"customerName":"Demo User","status":"cancelled","remainingCapacity":4162}
+{"type":"event","eventType":"booking.cancelled","transactionId":"90e6feb91d4f480f84e7ad97d0964535","resourceId":"4142-R1","remainingCapacity":4162}
+[duplicate release] DELETE /bookings/90e6feb91d4f480f84e7ad97d0964535 -> 409 {"detail":"Booking is already cancelled"}
+[API reset] POST /admin/reset -> 200 {"resources":{"4142-R1":4162,"4142-R2":4167,"4142-R3":4172},"project":"Events: Booking / Ticket capacity"}
+
+DEMO PASSED
+
+=== Pod replacement ===
+$ kubectl --context kind-scm-4142 -n scm-4142 get pods
+NAME                        READY   STATUS        RESTARTS   AGE
+booking-6d5cf454cd-klrlw    1/1     Running       0          17s
+capacity-54988b966c-cp47m   1/1     Terminating   0          19s
+capacity-7f654b7757-7kgwd   1/1     Running       0          19s
+$ kubectl --context kind-scm-4142 -n scm-4142 delete pod -l app=capacity
+pod "capacity-54988b966c-cp47m" deleted from scm-4142 namespace
+pod "capacity-7f654b7757-7kgwd" deleted from scm-4142 namespace
+$ kubectl --context kind-scm-4142 -n scm-4142 rollout status deployment/capacity --timeout=180s
+deployment "capacity" successfully rolled out
+$ kubectl --context kind-scm-4142 -n scm-4142 get pods
+NAME                        READY   STATUS    RESTARTS   AGE
+booking-6d5cf454cd-klrlw    1/1     Running   0          49s
+capacity-7f654b7757-g92jd   1/1     Running   0          32s
+
+PIPELINE SUCCEEDED
