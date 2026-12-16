@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:a="urn:scm4142:availability">
+  <soap:Body>
+    <a:GetAvailabilityRequest><a:resourceId>4142-R1</a:resourceId></a:GetAvailabilityRequest>
+  </soap:Body>
+</soap:Envelope>

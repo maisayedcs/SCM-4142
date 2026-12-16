@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY assignment-config.json ./
+COPY proto proto
+COPY common common
+COPY capacity_service capacity_service
+RUN mkdir generated && python -m grpc_tools.protoc -Iproto --python_out=generated \
+    --pyi_out=generated --grpc_python_out=generated proto/capacity.proto
+USER 10001
+EXPOSE 50051
+CMD ["python", "-m", "capacity_service.server"]

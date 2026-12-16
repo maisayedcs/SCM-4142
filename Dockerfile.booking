@@ -1,0 +1,14 @@
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY assignment-config.json ./
+COPY proto proto
+COPY common common
+COPY booking_service booking_service
+COPY contracts contracts
+RUN mkdir generated && python -m grpc_tools.protoc -Iproto --python_out=generated \
+    --pyi_out=generated --grpc_python_out=generated proto/capacity.proto
+USER 10001
+EXPOSE 8000
+CMD ["uvicorn", "booking_service.app:app", "--host", "0.0.0.0", "--port", "8000"]

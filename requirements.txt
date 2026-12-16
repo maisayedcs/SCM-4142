@@ -1,0 +1,9 @@
+fastapi==0.168.1
+pydantic==2.14.4
+uvicorn==0.57.0
+websockets==17.4
+grpcio==1.86.1
+grpcio-tools==1.86.1
+protobuf==7.37.0
+PyJWT==2.15.1
+defusedxml==0.7.1

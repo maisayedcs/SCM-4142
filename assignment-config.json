@@ -1,0 +1,9 @@
+{
+  "studentId": "2124141",
+  "assignmentNumber": 4142,
+  "project": "Events: Booking / Ticket capacity",
+  "namespace": "scm-4142",
+  "businessRule": { "maxSeatsPerBooking": 3 },
+  "initialCapacity": 4162,
+  "resources": { "4142-R1": 4162, "4142-R2": 4167, "4142-R3": 4172 }
+}

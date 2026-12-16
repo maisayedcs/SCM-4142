@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package scm4142.capacity.v1;
+
+// Service B owns ticket capacity. Errors are returned as gRPC status codes:
+//   INVALID_ARGUMENT     bad id or quantity
+//   NOT_FOUND            unknown resource or reservation
+//   ALREADY_EXISTS       reservation id was already used
+//   RESOURCE_EXHAUSTED   not enough seats left
+//   FAILED_PRECONDITION  reservation was already released
+service CapacityService {
+  rpc GetAvailability(AvailabilityRequest) returns (Availability);
+  rpc Reserve(ReservationRequest) returns (ReservationReply);
+  rpc Adjust(ReservationRequest) returns (ReservationReply);
+  rpc Release(ReleaseRequest) returns (ReservationReply);
+  rpc Reset(ResetRequest) returns (ResetReply);
+}
+
+message AvailabilityRequest { string resource_id = 1; }
+
+message Availability {
+  string resource_id = 1;
+  int32 total_capacity = 2;
+  int32 remaining_capacity = 3;
+}
+
+message ReservationRequest {
+  string reservation_id = 1;
+  string resource_id = 2;
+  int32 quantity = 3;
+}
+
+message ReleaseRequest { string reservation_id = 1; }
+
+message ReservationReply {
+  string reservation_id = 1;
+  Availability current = 2;
+  // Set by Adjust when the booking moved away from another resource.
+  Availability previous = 3;
+}
+
+message ResetRequest {}
+message ResetReply { repeated Availability resources = 1; }

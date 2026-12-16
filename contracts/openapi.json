@@ -1,0 +1,427 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "SCM-4142 Booking API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/bookings": {
+            "post": {
+                "summary": "Create Booking",
+                "operationId": "create_booking_bookings_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BookingInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Booking"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid token"
+                    },
+                    "404": {
+                        "description": "Unknown booking or resource"
+                    },
+                    "409": {
+                        "description": "Insufficient capacity or booking cancelled"
+                    },
+                    "503": {
+                        "description": "Capacity service unavailable"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/bookings/{booking_id}": {
+            "get": {
+                "summary": "Get Booking",
+                "operationId": "get_booking_bookings__booking_id__get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "booking_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Booking Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Booking"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid token"
+                    },
+                    "404": {
+                        "description": "Booking not found"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update Booking",
+                "operationId": "update_booking_bookings__booking_id__put",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "booking_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Booking Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BookingInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Booking"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid token"
+                    },
+                    "404": {
+                        "description": "Unknown booking or resource"
+                    },
+                    "409": {
+                        "description": "Insufficient capacity or booking cancelled"
+                    },
+                    "503": {
+                        "description": "Capacity service unavailable"
+                    },
+                    "403": {
+                        "description": "Administrator role required"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Cancel Booking",
+                "operationId": "cancel_booking_bookings__booking_id__delete",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "booking_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Booking Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Booking"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid token"
+                    },
+                    "404": {
+                        "description": "Unknown booking or resource"
+                    },
+                    "409": {
+                        "description": "Insufficient capacity or booking cancelled"
+                    },
+                    "503": {
+                        "description": "Capacity service unavailable"
+                    },
+                    "403": {
+                        "description": "Administrator role required"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/reset": {
+            "post": {
+                "summary": "Reset Data",
+                "description": "Restore the initial seed data in both services.",
+                "operationId": "reset_data_admin_reset_post",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid token"
+                    },
+                    "404": {
+                        "description": "Unknown booking or resource"
+                    },
+                    "409": {
+                        "description": "Insufficient capacity or booking cancelled"
+                    },
+                    "503": {
+                        "description": "Capacity service unavailable"
+                    },
+                    "403": {
+                        "description": "Administrator role required"
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Booking": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "resourceId": {
+                        "type": "string",
+                        "title": "Resourceid"
+                    },
+                    "seats": {
+                        "type": "integer",
+                        "title": "Seats"
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "title": "Customername"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "remainingCapacity": {
+                        "type": "integer",
+                        "title": "Remainingcapacity",
+                        "description": "Seats left on the resource right after the last change"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "resourceId",
+                    "seats",
+                    "customerName",
+                    "status",
+                    "remainingCapacity"
+                ],
+                "title": "Booking",
+                "examples": [
+                    {
+                        "customerName": "Demo User",
+                        "id": "3f0b8c1e9a7d4b52a1c6e2f4d8b90a11",
+                        "remainingCapacity": 4160,
+                        "resourceId": "4142-R1",
+                        "seats": 2,
+                        "status": "active"
+                    }
+                ]
+            },
+            "BookingInput": {
+                "properties": {
+                    "resourceId": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1,
+                        "title": "Resourceid"
+                    },
+                    "seats": {
+                        "type": "integer",
+                        "maximum": 3.0,
+                        "minimum": 1.0,
+                        "title": "Seats",
+                        "description": "At most 3 seats per booking"
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "pattern": "\\S",
+                        "title": "Customername"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "resourceId",
+                    "seats",
+                    "customerName"
+                ],
+                "title": "BookingInput",
+                "examples": [
+                    {
+                        "customerName": "Demo User",
+                        "resourceId": "4142-R1",
+                        "seats": 2
+                    }
+                ]
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        },
+        "securitySchemes": {
+            "HTTPBearer": {
+                "type": "http",
+                "description": "JWT from scripts/generate_token.py",
+                "scheme": "bearer"
+            }
+        }
+    }
+}

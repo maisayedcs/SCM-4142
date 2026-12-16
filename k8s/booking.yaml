@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+  namespace: scm-4142
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: booking }
+  template:
+    metadata:
+      labels: { app: booking }
+    spec:
+      containers:
+        - name: booking
+          image: scm-4142-booking:__TAG__
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8000 }]
+          env:
+            - name: CAPACITY_GRPC_TARGET
+              value: capacity:50051
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef: { name: jwt, key: JWT_SECRET }
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking
+  namespace: scm-4142
+spec:
+  type: ClusterIP
+  selector: { app: booking }
+  ports: [{ port: 8000, targetPort: 8000 }]
