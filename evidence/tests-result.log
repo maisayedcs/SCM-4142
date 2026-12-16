@@ -37,4 +37,4 @@ tests/test_system.py::test_rejected_tokens[issuer] PASSED                [ 93%]
 tests/test_system.py::test_rejected_tokens[audience] PASSED              [ 96%]
 tests/test_system.py::test_put_and_delete_require_admin PASSED           [100%]
 
-============================= 29 passed in 11.86s =============================
+============================= 29 passed in 12.55s =============================
